@@ -2,18 +2,53 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 파인투스 테마. 박하색 천, 검고 윤이 나는 빗, 금박 글씨 하나.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 금색은 빗등의 이름에만 쓴다.
+   전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #cfe3d8; /* 박하색 천 */
+  --canvas-raised: #e3efe8; /* 빛을 받은 천 */
+  --canvas-overlay: #e3efe8;
+  --surface-subtle: #c3d9cd;
+  --fill: #bcd3c6;
+  --fill-strong: #a9c4b5;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #0b0f0d; /* 빗 */
+  --ink-soft: #2b3831;
+  --ink-muted: #44544b;
+  --ink-subtle: #54655b;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #b0c9bc;
+  --line-strong: #6f8a7b;
+
+  --brand: #0b0f0d;
+  --brand-strong: #000000;
+  --brand-ink: #0b0f0d;
+  --brand-surface: #bdd5c8;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.02;
+  --radius: 3px;
+  --card-radius: 4px;
+  --pill-radius: 3px;
+
+  /* 이미 지난 시각의 살 */
+  --tooth-dim: rgb(24 60 44 / 0.15);
+  /* 눌러 찍은 금박 */
+  --foil: linear-gradient(102deg, #a57c38 0%, #ecd49a 16%, #b98f49 34%, #f6e7ba 49%, #a87f3c 66%, #e2c684 82%, #9c7433 100%);
+}
+
+@theme inline {
+  /* 끝이 살짝 벌어진 대문자. 빗등의 이름에만 쓴다. */
+  --font-serif: "Marcellus", var(--font-sans);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +58,178 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer components {
+  /* 빗. 넓은 화면에서는 가로로 눕고 휴대폰에서는 세로로 선다. */
+  .comb {
+    --tooth-length: clamp(9rem, min(14.5vw, 25svh), 17rem);
+    --lift: calc(var(--tooth-length) * 0.27);
+    --grow: 1.12;
+  }
+  .comb-spine,
+  .comb-shape {
+    filter: drop-shadow(0 2px 1px rgb(20 48 36 / 0.35)) drop-shadow(0 14px 12px rgb(24 60 44 / 0.28));
+  }
+  .comb-spine {
+    background:
+      linear-gradient(to right, transparent 0%, rgb(255 255 255 / 0.5) 14%, rgb(255 255 255 / 0.1) 46%, rgb(255 255 255 / 0.34) 72%, transparent 97%) 0 13% / 100% 7% no-repeat,
+      linear-gradient(to right, transparent 6%, rgb(207 230 218 / 0.2) 30%, transparent 64%) 0 90% / 100% 5% no-repeat,
+      linear-gradient(to bottom, #39433f 0%, #161b19 9%, #0c100e 30%, #060807 72%, #171d1b 100%);
+  }
+  .comb-name {
+    background: var(--foil);
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(1.9rem, 4.3vw, 4.4rem);
+    letter-spacing: 0.3em;
+    line-height: 1;
+    margin-right: -0.3em;
+    filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.9)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.18));
+  }
+  .comb-foot {
+    background: var(--foil);
+    background-clip: text;
+    color: transparent;
+  }
+  .comb-move {
+    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  }
+  .comb-time {
+    font-size: 0.8125rem;
+    line-height: 1;
+    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  }
+  .comb-whole {
+    transition:
+      transform 0.6s cubic-bezier(0.5, 0, 0.8, 0.4),
+      opacity 0.45s ease-in;
+  }
+  .comb-tooth:focus-visible .comb-time {
+    border-radius: 2px;
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+  }
+
+  @media (width >= 48rem) {
+    .comb {
+      margin-bottom: 2rem;
+    }
+    .comb-spine {
+      height: clamp(4rem, 6.7vw, 7.5rem);
+      border-radius: 1.75rem 1.75rem 0 0 / 1.5rem 1.5rem 0 0;
+    }
+    .comb-time {
+      top: calc(100% + 0.8rem);
+      left: 50%;
+      translate: -50% 0;
+      font-size: clamp(0.6875rem, 0.92vw, 0.9375rem);
+    }
+    .is-gone .comb-whole {
+      transform: translateY(38%) rotate(5deg);
+    }
+    .is-raised .comb-move,
+    .is-raised .comb-time {
+      transform: translateY(-0.6rem);
+    }
+    .is-lifted .comb-move {
+      transform: translateY(calc(var(--lift) * -1));
+    }
+    .is-lifted .comb-time {
+      transform: translateY(calc(var(--lift) * -1 + 0.25rem)) scale(var(--grow));
+    }
+  }
+
+  @media (width < 48rem) {
+    .comb-spine {
+      padding-top: 1.5rem;
+      border-radius: 0 0.25rem 0.25rem 0;
+      background:
+        linear-gradient(to bottom, transparent 0%, rgb(255 255 255 / 0.42) 10%, rgb(255 255 255 / 0.1) 46%, rgb(255 255 255 / 0.3) 72%, transparent 97%) 14% 0 / 6% 100% no-repeat,
+        linear-gradient(to right, #2f3835 0%, #141917 12%, #0c100e 36%, #060807 76%, #171d1b 100%);
+    }
+    .comb-name {
+      writing-mode: vertical-rl;
+      margin-right: 0;
+      margin-bottom: -0.2em;
+      letter-spacing: 0.17em;
+      font-size: 2.125rem;
+      height: fit-content;
+    }
+    .comb-time {
+      top: 50%;
+      right: 1.1rem;
+      translate: 0 -50%;
+      transform-origin: right;
+    }
+    .is-gone .comb-whole {
+      transform: translateX(12%) rotate(-3deg);
+    }
+    .is-lifted .comb-move {
+      transform: translateX(-3.25rem);
+    }
+    .is-lifted .comb-time {
+      scale: 1.3;
+    }
+    /* 고른 시각은 아래 탭 위에 붙어 다닌다. 낮은 화면에서는 빗을 가리지 않게 제자리에 둔다. */
+    .picked-bar {
+      position: sticky;
+      z-index: var(--z-sticky);
+      bottom: calc(var(--tab-bar, 3.5rem) + env(safe-area-inset-bottom));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      margin-top: 1.25rem;
+      padding: 0.5rem 1.25rem 0.875rem;
+      background: var(--canvas);
+      border-top: 1px solid var(--line-strong);
+    }
+  }
+
+  @media (width < 48rem) and (height < 38.75rem) {
+    .picked-bar {
+      position: static;
+    }
+    .comb-spine {
+      padding-top: 0.75rem;
+    }
+    .comb-name {
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  @media (width >= 75rem) {
+    .comb {
+      --grow: 1.35;
+    }
+  }
+
+  /* 빗살을 눕힌 단추의 윤기 */
+  .tooth-button {
+    background-image: linear-gradient(to bottom, #2c3531 0%, #10140f 16%, #070908 58%, #161c1a 100%);
+  }
+  .tooth-button:hover {
+    background-image: linear-gradient(to bottom, #46524c 0%, #1b211e 16%, #0b0e0d 58%, #232b28 100%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comb-move,
+  .comb-time,
+  .comb-whole {
+    transition-duration: 1ms !important;
   }
 }

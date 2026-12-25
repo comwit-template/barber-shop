@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- 탭 아이콘과 앱 아이콘의 원본. 고친 뒤 1024×1024 화면으로 열어 찍고 pnpm brand:icons <사진> 을 실행한다. -->
+<meta charset="utf-8" />
+<style>
+  body {
+    display: grid;
+    width: 1024px;
+    height: 1024px;
+    margin: 0;
+    overflow: hidden;
+    place-items: center;
+    background: #cfe3d8;
+  }
+  svg {
+    width: 720px;
+    filter: drop-shadow(0 20px 22px rgb(24 60 44 / 0.32));
+  }
+</style>
+<svg viewBox="0 0 360 330">
+  <defs>
+    <linearGradient id="spine" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#46524c" />
+      <stop offset="0.14" stop-color="#161b19" />
+      <stop offset="0.7" stop-color="#060807" />
+      <stop offset="1" stop-color="#171d1b" />
+    </linearGradient>
+    <linearGradient id="tooth" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#060807" />
+      <stop offset="0.3" stop-color="#39433f" />
+      <stop offset="0.55" stop-color="#0c100e" />
+      <stop offset="1" stop-color="#1d2522" />
+    </linearGradient>
+  </defs>
+  <!-- 가운데 살 하나가 들려 있다 -->
+  <g fill="url(#tooth)">
+    <path d="M0 96H58L54 300Q53 326 29 326Q4 326 3 300Z" />
+    <path d="M76 96H134L130 300Q129 326 105 326Q80 326 79 300Z" />
+    <path d="M152 96H208L205 206Q204 232 180 232Q156 232 155 206Z" />
+    <path d="M226 96H284L281 300Q280 326 255 326Q231 326 230 300Z" />
+    <path d="M302 96H360L357 300Q356 326 331 326Q307 326 306 300Z" />
+  </g>
+  <path d="M0 48Q0 4 44 4H316Q360 4 360 48V124H0Z" fill="url(#spine)" />
+  <path d="M34 24H300" stroke="#fff" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round" />
+</svg>

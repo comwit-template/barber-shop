@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/marcellus/latin-400.css" />
+<style>
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #cfe3d8 url("../../public/shop/cloth.webp") center / cover;
+  }
+  div {
+    position: absolute;
+    left: 0;
+    right: 0;
+  }
+  .spine {
+    top: 96px;
+    display: grid;
+    height: 176px;
+    place-items: center;
+    background:
+      linear-gradient(to right, transparent, rgb(255 255 255 / 0.5) 14%, rgb(255 255 255 / 0.1) 46%, rgb(255 255 255 / 0.34) 72%, transparent) 0 13% / 100% 7% no-repeat,
+      linear-gradient(to bottom, #39433f 0%, #161b19 9%, #0c100e 30%, #060807 72%, #171d1b 100%);
+    filter: drop-shadow(0 14px 12px rgb(24 60 44 / 0.3));
+  }
+  h1 {
+    margin: 0 -0.24em 0 0;
+    background: linear-gradient(102deg, #a57c38 0%, #ecd49a 16%, #b98f49 34%, #f6e7ba 49%, #a87f3c 66%, #e2c684 82%, #9c7433 100%);
+    background-clip: text;
+    color: transparent;
+    font: 400 104px/1 "Marcellus", serif;
+    letter-spacing: 0.24em;
+    white-space: nowrap;
+  }
+  .teeth {
+    top: 270px;
+    display: flex;
+    justify-content: space-around;
+    height: 270px;
+    padding: 0 6px;
+  }
+  i {
+    width: 56px;
+    border-radius: 0 0 28px 28px / 0 0 34px 34px;
+    background:
+      linear-gradient(to bottom, transparent 4%, rgb(255 255 255 / 0.62) 16%, rgb(255 255 255 / 0.25) 60%, rgb(255 255 255 / 0.55) 90%, transparent 95%) 26% 0 / 5px 100% no-repeat,
+      linear-gradient(to right, #040605, #0a0d0c 14%, #2f3835 30%, #101413 48%, #070908 74%, #1d2522);
+    filter: drop-shadow(0 14px 12px rgb(24 60 44 / 0.28));
+  }
+  .gone {
+    visibility: hidden;
+  }
+  .up {
+    height: 190px;
+  }
+</style>
+<div class="teeth"><i></i><i></i><i class="gone"></i><i></i><i></i><i class="up"></i><i class="up"></i><i></i><i class="gone"></i><i class="gone"></i><i></i><i></i><i></i></div>
+<div class="spine"><h1>FINE TOOTH</h1></div>
