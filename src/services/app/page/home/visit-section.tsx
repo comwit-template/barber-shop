@@ -13,7 +13,7 @@ export function VisitSection({ shop }: { shop: Shop }) {
       {shop.tools.length ? (
         <section className="pt-24 md:pt-44">
           <div className={container}>
-            <h2 className={sectionTitle}>의자 옆에 놓는 것</h2>
+            <h2 className={sectionTitle}>컷과 면도에 쓰는 도구</h2>
             <ul className="mt-8 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6">
               {shop.tools.map((tool) => (
                 <li key={tool.name} className="max-md:grid max-md:grid-cols-[7.5rem_1fr] max-md:items-center max-md:gap-5">

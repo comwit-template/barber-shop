@@ -45,7 +45,7 @@ export const requestActions = action<BookingActions>(({ state }) => {
     async cancel(item: Booking) {
       const ok = await popup.confirm({
         title: '예약 신청을 취소할까요?',
-        description: '고른 시각이 다른 분에게 다시 열려요.',
+        description: `예약번호 ${item.code} 한 건만 취소합니다.`,
         confirmText: '신청 취소',
         cancelText: '그대로 두기',
         destructive: true,
@@ -53,8 +53,10 @@ export const requestActions = action<BookingActions>(({ state }) => {
       if (!ok) return
       await this.run(async () => {
         const cancelled = await bookingApi.cancel(item.code, item.phone)
-        if (this.model.second?.code === item.code) this.model.second = null
-        else this.model.shown = cancelled
+        if (this.model.second?.code === item.code) {
+          this.model.second = null
+          toast.success(this.model.shown?.status === 'requested' ? '재방문 신청만 취소했습니다. 이번 방문 신청은 그대로입니다.' : '재방문 신청을 취소했습니다.')
+        } else this.model.shown = cancelled
       })
       await this.reload()
     }
@@ -64,7 +66,7 @@ export const requestActions = action<BookingActions>(({ state }) => {
       try {
         this.model.second = await bookingApi.create(input)
       } catch (error) {
-        toast.error(`다음 자리는 잡지 못했어요. ${reason(error)}`)
+        toast.error(`재방문 신청에 실패했습니다. 이번 방문 내역은 그대로입니다. ${reason(error)}`)
       }
     }
 

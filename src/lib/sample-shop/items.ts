@@ -7,8 +7,6 @@ const photo = (width: number, height: number) => (name: string): ImageAsset => (
 const square = photo(1280, 1280)
 /** 세로 4:5. 스타일 */
 const card = photo(1024, 1280)
-/** 세로 3:4. 바버 */
-const portrait = photo(1024, 1365)
 /** 가로 3:2. 공간 */
 const wide = photo(1536, 1024)
 const at = (hour: number, minute = 0) => hour * 60 + minute
@@ -22,17 +20,17 @@ export const shop: Shop = {
   koreanName: '파인투스',
   cloth: { image: photo(1920, 1080)('cloth'), mobileImage: photo(1080, 1920)('cloth-m') },
   services: [
-    { id: 'cut', name: '컷', line: '자르고, 감고, 말려 드려요.', minutes: 60, price: 38_000, cut: true, shave: false },
-    { id: 'shave', name: '면도', line: '뜨거운 수건을 두 번 올리고 면도날로 밀어요.', minutes: 30, price: 28_000, cut: false, shave: true },
-    { id: 'both', name: '컷과 면도', line: '머리를 자른 자리에서 이어서 면도해요.', minutes: 90, price: 60_000, cut: true, shave: true },
+    { id: 'cut', name: '컷', line: '컷과 샴푸, 드라이, 목덜미 정리', minutes: 60, price: 38_000, cut: true, shave: false },
+    { id: 'shave', name: '면도', line: '온타월 두 번, 새 면도날로 면도', minutes: 30, price: 28_000, cut: false, shave: true },
+    { id: 'both', name: '컷과 면도', line: '컷 후 같은 자리에서 면도', minutes: 90, price: 60_000, cut: true, shave: true },
   ],
-  priceNote: '적힌 금액이 그대로 내실 금액이에요. 머리 길이나 바버에 따라 달라지지 않고, 감기와 말리기, 목덜미 정리가 들어 있어요.',
+  priceNote: '머리 길이나 담당 바버에 따른 추가 요금은 없습니다. 샴푸와 드라이, 목덜미 정리 비용도 포함합니다.',
   sides: [
-    side(0, 2, '살이 비칠 만큼 밀어요. 두 주면 까슬하게 올라와요.'),
-    side(3, 3, '짧고 단정해요. 두피가 조금 비쳐요.'),
-    side(6, 3, '두피가 비치지 않는 가장 짧은 길이예요.'),
-    side(9, 4, '귀 옆이 부드럽게 이어져요.'),
-    side(12, 4, '기계 대신 가위로 다듬은 느낌이 나요.'),
+    side(0, 2, '두피가 드러나도록 바짝 깎습니다.'),
+    side(3, 3, '두피가 살짝 비칠 정도로 짧게 깎습니다.'),
+    side(6, 3, '3mm보다 두피가 덜 비치는 짧은 길이입니다.'),
+    side(9, 4, '귀 위에 길이를 조금 남겨 윗머리와 자연스럽게 잇습니다.'),
+    side(12, 4, '가위로 다듬은 듯 옆머리의 결을 살립니다.'),
   ],
   styles: [
     style('crop', '크롭 컷', 0, '앞머리를 짧게 내리고 옆은 바짝 올려요.', '감고 수건으로 털면 끝나요. 앞머리만 손끝으로 내려 주세요.'),
@@ -43,14 +41,14 @@ export const shop: Shop = {
     style('curtain', '커튼 헤어', 12, '앞머리를 가운데에서 나눠 눈 옆으로 내려요.', '가르마 반대쪽으로 말렸다가 돌려놓으면 볼륨이 남아요.'),
   ],
   tools: [
-    { name: '촘촘한 빗', text: '가위가 지나갈 선을 먼저 빗이 정해요.', image: square('tool-comb') },
-    { name: '긴 가위', text: '윗머리는 기계를 쓰지 않고 가위로만 잘라요.', image: square('tool-scissors') },
-    { name: '면도날', text: '한 분마다 새 날로 갈아 끼워요.', image: square('tool-razor') },
+    { name: '촘촘한 빗', text: '빗으로 머리카락을 들어 올려 자를 길이를 맞춥니다.', image: square('tool-comb') },
+    { name: '긴 가위', text: '윗머리는 가위로만 자릅니다.', image: square('tool-scissors') },
+    { name: '면도날', text: '손님마다 새 면도날을 씁니다.', image: square('tool-razor') },
   ],
   space: [
-    { name: '들어오는 문', text: '1층이고 턱이 없어요.', image: wide('space-door') },
-    { name: '자르는 자리', text: '의자는 세 개예요. 앉은 자리에서 감고 말리는 것까지 끝나요.', image: wide('space-chair') },
-    { name: '기다리는 자리', text: '먼저 오시면 물 한 잔 드리고 시각에 맞춰 불러 드려요.', image: wide('space-wait') },
+    { name: '출입구', text: '1층 입구에 문턱이 없습니다.', image: wide('space-door') },
+    { name: '시술 공간', text: '의자 세 곳 모두 앉은 자리에서 샴푸와 드라이까지 받습니다.', image: wide('space-chair') },
+    { name: '대기 공간', text: '일찍 도착하시면 물을 드리고 예약 시간에 맞춰 안내합니다.', image: wide('space-wait') },
   ],
   hours: {
     // 일요일부터 토요일까지. 월요일에 쉰다.
@@ -59,18 +57,18 @@ export const shop: Shop = {
     closures: [{ day: '01-01', name: '새해 첫날' }],
   },
   booking: { step: 30, lead: 30, months: 2, weeks: 3 },
-  cancelNote: '바꾸거나 취소하려면 세 시간 전까지 알려 주세요. 10분 넘게 늦으면 다음 분 시간 때문에 다 못 해 드릴 수 있어요.',
+  cancelNote: '변경이나 취소는 예약 시간 3시간 전까지 알려 주세요. 10분 넘게 늦으면 시술을 일부만 받을 수 있습니다.',
   guides: [
-    { title: '머리는 그대로 오세요', text: '모자 자국이나 왁스가 남아 있어도 괜찮아요. 평소 모습을 봐야 자랄 방향이 보여요.' },
-    { title: '면도하는 날에는', text: '그날 아침에는 밀지 않고 오시면 결을 보기 좋아요. 베인 곳이 있으면 그 자리는 건너뛰어요.' },
-    { title: '원하는 사진이 있으면', text: '휴대폰에 담아 오세요. 앞모습보다 옆모습 사진이 더 도움이 돼요.' },
+    { title: '컷 전 준비', text: '모자 자국이나 왁스가 남아 있어도 괜찮습니다. 평소 머리 모양과 결을 먼저 살핍니다.' },
+    { title: '면도 전 준비', text: '당일 아침에 면도하지 않고 오시면 수염의 결을 확인하기 좋습니다. 베인 곳은 피해 면도합니다.' },
+    { title: '스타일 상담', text: '원하는 스타일이 있다면 옆모습 사진이 길이를 정하는 데 도움이 됩니다.' },
   ],
   location: {
     address: '○○시 ○○구 박하길 12, 1층',
     mapUrl: '',
     guides: [
-      { title: '지하철', text: '○○역 3번 출구에서 걸어서 5분이에요. 박하길로 꺾어 두 번째 집이에요.' },
-      { title: '차', text: '가게 앞에는 세울 수 없어요. 길 끝 공영 주차장을 써 주세요.' },
+      { title: '지하철', text: '○○역 3번 출구에서 도보 5분. 박하길로 들어와 두 번째 건물입니다.' },
+      { title: '주차', text: '매장 앞에는 주차할 수 없습니다. 박하길 끝에 공영 주차장이 있습니다.' },
     ],
   },
   contact: { phone: '010-0000-0000', email: '', owner: '홍길동', businessNumber: '000-00-00000', license: '제0000호', permit: '제0000-00000호', instagram: '' },
@@ -86,9 +84,9 @@ export const barbers: (BarberInput & Pick<Barber, 'slug'>)[] = [
     slug: 'moojin',
     name: '강무진',
     role: '대표 바버',
-    line: '옆을 짧게 올리고 면도까지 해요.',
-    intro: '크롭 컷과 버즈 컷을 자주 해요. 옆머리가 자라는 방향을 먼저 보고 어디서부터 짧아질지 정해요.',
-    photo: portrait('barber-moojin'),
+    line: '크롭 컷 · 버즈 컷 · 면도',
+    intro: '크롭 컷과 버즈 컷은 옆머리 결을 보고 짧게 올릴 높이를 정합니다.',
+    photo: null,
     serviceIds: ['cut', 'shave', 'both'],
     week: week({ 2: whole, 3: whole, 5: whole, 6: whole, 0: whole }),
     active: true,
@@ -97,9 +95,9 @@ export const barbers: (BarberInput & Pick<Barber, 'slug'>)[] = [
     slug: 'taekyung',
     name: '오태경',
     role: '바버',
-    line: '가르마를 타고 넘기는 머리를 맡아요.',
-    intro: '사이드 파트와 슬릭 백을 해요. 집에서도 5분이면 넘어가게 말리는 순서를 같이 해 봐요.',
-    photo: portrait('barber-taekyung'),
+    line: '사이드 파트 · 슬릭 백 · 면도',
+    intro: '사이드 파트와 슬릭 백은 집에서도 원하는 방향으로 넘길 수 있게 드라이 순서를 알려 드립니다.',
+    photo: null,
     serviceIds: ['cut', 'shave', 'both'],
     week: week({ 2: late, 4: whole, 5: late, 6: whole, 0: whole }),
     active: true,
@@ -108,9 +106,9 @@ export const barbers: (BarberInput & Pick<Barber, 'slug'>)[] = [
     slug: 'eungyeol',
     name: '차은결',
     role: '바버',
-    line: '가위로 길이를 남기는 머리를 맡아요.',
-    intro: '커튼 헤어와 아이비리그를 해요. 바버숍이 처음이면 옆머리 길이부터 사진으로 같이 골라요.',
-    photo: portrait('barber-eungyeol'),
+    line: '커튼 헤어 · 아이비리그',
+    intro: '커튼 헤어와 아이비리그는 가위로 길이를 살립니다. 옆머리는 사진을 보며 함께 정합니다.',
+    photo: null,
     serviceIds: ['cut'],
     week: week({ 3: whole, 4: early, 5: whole, 6: whole, 0: early }),
     active: true,
@@ -121,5 +119,5 @@ export const questions: (QuestionInput & { id: string })[] = [
   { id: 'first', label: '파인투스는 처음이세요?', kind: 'choice', options: ['처음이에요', '다녀간 적 있어요'], required: false, shave: false },
   { id: 'wound', label: '얼굴이나 목에 상처가 있나요?', kind: 'choice', options: ['없어요', '있어요'], required: false, shave: true },
   { id: 'skin', label: '치료 중인 피부 질환이 있나요?', kind: 'choice', options: ['없어요', '있어요'], required: false, shave: true },
-  { id: 'medicine', label: '먹고 있는 약', kind: 'text', options: [], required: false, shave: true },
+  { id: 'medicine', label: '복용 중인 약', kind: 'text', options: [], required: false, shave: true },
 ]

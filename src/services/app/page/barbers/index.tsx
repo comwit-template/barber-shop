@@ -27,15 +27,15 @@ export default function Barbers() {
 function BarberPart({ shop, barber, calendar, eager }: { shop: Shop; barber: Barber; calendar: VisitCalendar | null; eager: boolean }) {
   const sheets = calendar?.barbers[barber.id]?.filter(({ windows }) => windows.length).slice(0, 5)
   return (
-    <section id={barber.slug} className={cn(container, 'grid scroll-mt-20 gap-7 md:grid-cols-[5fr_6fr] md:gap-14 lg:gap-20')}>
-      <Photo image={barber.photo} alt={`${barber.name} ${barber.role}`} eager={eager} sizes="(min-width: 768px) 45vw, 100vw" className="aspect-[3/4] w-full max-md:-mx-5 max-md:max-w-none max-md:w-[calc(100%+2.5rem)]" />
-      <div className="flex min-w-0 flex-col md:justify-between">
+    <section id={barber.slug} className={cn(container, 'grid scroll-mt-20 gap-4 max-md:grid-cols-[5.5rem_1fr] md:grid-cols-[5fr_6fr] md:gap-14 lg:gap-20')}>
+      <Photo image={barber.photo} alt={`${barber.name} ${barber.role}`} eager={eager} sizes="(min-width: 768px) 45vw, 88px" className="aspect-[3/4] h-auto w-full self-start" />
+      <div className="max-md:contents md:flex md:min-w-0 md:flex-col md:justify-between">
         <div>
-          <h2 className="flex items-baseline gap-4 text-[2.25rem] leading-tight font-medium tracking-[-0.05em] md:text-[4rem]">{barber.name}<span className="text-body font-normal tracking-normal text-soft-foreground">{barber.role}</span></h2>
-          <p className="mt-4 max-w-lg text-body text-pretty md:text-title-lg md:font-normal">{barber.intro}</p>
-          <p className="mt-4 text-body text-soft-foreground">{shop.services.filter((service) => canDo(barber, service)).map(({ name }) => name).join(' · ')}<br />{workDays(shop, barber.week)}</p>
+          <h2 className="flex flex-wrap items-baseline gap-x-3 text-[1.625rem] leading-tight font-medium tracking-[-0.05em] md:text-[4rem]">{barber.name}<span className="text-body font-normal tracking-normal text-soft-foreground">{barber.role}</span></h2>
+          <p className="mt-2 max-w-lg text-body-sm md:mt-4 text-pretty md:text-title-lg md:font-normal">{barber.intro}</p>
+          <p className="mt-2 text-label text-soft-foreground md:mt-4 md:text-body">{shop.services.filter((service) => canDo(barber, service)).map(({ name }) => name).join(' · ')}<br />{workDays(shop, barber.week)}</p>
         </div>
-        <div className="mt-9">
+        <div className="col-span-full md:mt-9">
           <ul className="space-y-1 border-t-2 border-foreground pt-3">
             {calendar && sheets ? sheets.map((sheet) => (
               <li key={sheet.day}>

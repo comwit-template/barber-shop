@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils'
 import type { Draft } from './use-draft'
 
 const WHY: Record<Exclude<Again['state'], 'open'>, string> = {
-  taken: '그 시각은 이미 찼어요. 가까운 자리는 이래요.',
-  off: '그날은 바버가 쉬어요. 가까운 자리는 이래요.',
+  taken: '이미 예약이 찼습니다. 대신 아래 시간에 신청할 수 있습니다.',
+  off: '바버 휴무일입니다. 대신 아래 시간에 신청할 수 있습니다.',
   later: '',
 }
 
@@ -22,19 +22,19 @@ export function AgainPick({ draft, className }: { draft: Draft; className?: stri
   if (!again) return null
   const { weeks, day, start, state, opensOn, others } = again
   return (
-    <section aria-label="다음에 올 자리" className={cn('min-w-0', className)}>
-      <h3 className="text-label text-soft-foreground md:text-body">{weeks}주 뒤 같은 시각</h3>
+    <section aria-label="재방문 예약" className={cn('min-w-0', className)}>
+      <h3 className="text-label text-soft-foreground md:text-body">재방문 예약 (선택) · {weeks}주 뒤</h3>
       <p className={cn('mt-1.5 text-[1.5rem] leading-tight font-medium tracking-[-0.04em] tabular-nums md:text-[clamp(1.75rem,2.8vw,2.5rem)]', state !== 'open' && 'text-muted-foreground')}>{dayLabel(day)} {clock(start)}</p>
       {state === 'open' ? (
         <Label htmlFor={id} className="mt-2 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-body font-medium">
           <Checkbox id={id} checked={second !== null} onCheckedChange={(on) => go({ next: on === true ? 'same' : null })} className="size-5 rounded-[3px] border-foreground" />
-          이 자리도 함께 잡기
+          이 시간에 재방문 추가
         </Label>
       ) : state === 'later' ? (
-        <p className="mt-2 text-body text-soft-foreground">{opensOn ? `${dayLabel(opensOn)}부터 예약할 수 있어요.` : ''}</p>
+        <p className="mt-2 text-body text-soft-foreground">{opensOn ? `${dayLabel(opensOn)}부터 신청할 수 있습니다.` : ''}</p>
       ) : (
         <>
-          <p className="mt-2 text-body text-soft-foreground">{others.length ? WHY[state] : '가까운 날에도 자리가 없어요. 다녀가신 뒤에 다시 골라 주세요.'}</p>
+          <p className="mt-2 text-body text-soft-foreground">{others.length ? WHY[state] : '가까운 날짜에 예약 가능한 시간이 없습니다.'}</p>
           <ul className="mt-2.5 flex flex-wrap gap-2">
             {others.map((slot) => {
               const on = second?.day === slot.day && second.start === slot.start

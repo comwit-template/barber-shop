@@ -21,12 +21,12 @@ export default function Sides() {
         <h1 className={pageTitle}>옆머리 길이</h1>
         <div className="mt-8 md:mt-14">
           <SidePicker sides={sides} value={value} onChange={(side) => setMm(side.mm)} eager>
-            <Button asChild className={cn(toothButton, 'mt-7 max-md:w-full')}><Link href={`/reserve?mm=${value.mm}`}>{value.mm}mm로 시각 고르기</Link></Button>
+            <Button asChild className={cn(toothButton, 'mt-7 max-md:w-full')}><Link href={`/reserve?mm=${value.mm}`}>{value.mm}mm로 예약 시간 선택</Link></Button>
           </SidePicker>
         </div>
       </div>
       <section className="pt-20 md:pt-40">
-        <h2 className={cn(container, sectionTitle)}>나란히 보기</h2>
+        <h2 className={cn(container, sectionTitle)}>길이별 사진 비교</h2>
         <ul className="no-scrollbar mt-8 flex overflow-x-auto md:mt-14">
           {sides.map((side) => {
             const fits = styles.filter((style) => style.mm === side.mm)

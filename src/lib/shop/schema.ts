@@ -141,7 +141,7 @@ export const barberSchema = z.object({
   line: text(60, '한 줄 소개'),
   intro: text(300, '소개'),
   /** 세로 3:4 */
-  photo: imageSchema,
+  photo: imageSchema.nullable(),
   serviceIds: z.array(itemId).min(1, '하는 일을 하나 넘게 골라 주세요.').max(40),
   /** 일요일부터 토요일까지 일하는 시간. 바버숍이 쉬는 날은 바버숍 정보에서 저절로 뺀다. */
   week: z

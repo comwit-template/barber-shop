@@ -22,9 +22,9 @@ const _create: BookingAPI['create'] = (request) =>
     ])
     const work = workOf(shop, { serviceId, mm, styleId })
     if (!resource?.active || resource.unit !== 'time' || !work || !canDo(presentBarberInput(resource, []), work.service))
-      throw new ActionError('지금은 받지 않는 예약이에요. 다시 골라 주세요.')
+      throw new ActionError('지금은 받지 않는 예약입니다. 바버와 서비스를 다시 선택해 주세요.')
     // 시간과 값은 늘 서버에서 다시 읽는다. 손님이 본 것과 다르면 받지 않는다.
-    if (work.minutes !== minutes || work.price !== price) throw new ActionError('그 사이 시간이나 값이 바뀌었어요. 시각을 다시 골라 주세요.')
+    if (work.minutes !== minutes || work.price !== price) throw new ActionError('소요 시간이나 요금이 바뀌었습니다. 예약 시간을 다시 선택해 주세요.')
 
     const { now, until } = bookableRange(shop)
     const sheet = day >= now.day && day < until ? (await readSheets(shop, [barberId], day, addDays(day, 1))).get(barberId)![0] : undefined
@@ -53,7 +53,7 @@ const _create: BookingAPI['create'] = (request) =>
       lines: JSON.stringify(lineOf(work)),
       total: work.price,
     })
-    if (!id) throw new ActionError('방금 다른 분이 같은 시각을 예약했어요. 다른 시각을 골라 주세요.')
+    if (!id) throw new ActionError('다른 손님이 먼저 신청했습니다. 다른 예약 시간을 선택해 주세요.')
     return presentBooking((await bookingRepository.findById(id))!)
   })
 

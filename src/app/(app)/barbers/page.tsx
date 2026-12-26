@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import Barbers from "@/services/app/page/barbers";
 
-export const metadata = buildMetadata({ title: "바버", description: "바버 세 명의 소개와 앞으로 다섯 날의 빈 시간을 작은 빗으로 보여 드려요.", path: "/barbers" });
+export const metadata = buildMetadata({ title: "바버", description: "바버별 담당 서비스와 근무 요일, 다음 다섯 근무일의 빈 시간을 확인하세요.", path: "/barbers" });
 
 export default function Page() {
   return (

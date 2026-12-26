@@ -4,7 +4,7 @@ import { Button } from '@/lib/components/ui/button'
 import { cn } from '@/lib/utils'
 import { container, type Draft, type Step } from '@/services/app/_components'
 
-const NAMES: Record<Step, string> = { time: '시각', side: '옆머리', person: '예약자' }
+const NAMES: Record<Step, string> = { time: '예약 시간', side: '옆머리', person: '예약자' }
 
 /** 지금 어디인지 보여 주고, 지나온 단계로 돌아간다. */
 export function Steps({ draft }: { draft: Draft }) {

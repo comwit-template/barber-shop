@@ -17,6 +17,7 @@ describe('견본', () => {
     for (const { id, ...question } of questions) expect(questionSchema.safeParse(question).error, id).toBeUndefined()
   })
   it('쓰는 사진이 모두 있다', () => {
+    expect(barbers.every((barber) => barber.photo === null)).toBe(true)
     expect(sampleFiles().filter((file) => !existsSync(`public${file}`))).toEqual([])
   })
   it('하는 일마다 맡는 바버가 있고, 바버는 있는 일만 맡는다', () => {
@@ -139,7 +140,7 @@ describe('견본 예약', () => {
     const { barber, input } = await ready()
     const made = await sampleBooking.create(input)
     expect(made).toMatchObject({ barberName: barber.name, status: 'requested', phone: '010-0000-0000', minutes: input.minutes, price: input.price })
-    await expect(sampleBooking.create(input)).rejects.toThrow('방금 찬')
+    await expect(sampleBooking.create(input)).rejects.toThrow('이미 예약이 찼습니다')
     const calendar = await sampleBooking.calendar()
     const gone = combOn(shop, sheetOf(calendar, barber, input.day)!, shop.booking.step, calendar.now).filter(({ start }) => input.start <= start && start < input.start + input.minutes)
     expect(gone.map(({ state }) => state)).toEqual(Array.from({ length: input.minutes / shop.booking.step }, () => 'taken'))
@@ -150,8 +151,8 @@ describe('견본 예약', () => {
   it('바뀐 시간과 값, 동의하지 않은 신청을 받지 않는다', async () => {
     const { input } = await ready()
     await expect(sampleBooking.create({ ...input, serviceId: 'none' })).rejects.toThrow('받지 않는 예약')
-    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('시간이나 값이 바뀌었어요')
-    await expect(sampleBooking.create({ ...input, price: 0 })).rejects.toThrow('시간이나 값이 바뀌었어요')
+    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('시간이나 요금이 바뀌었습니다')
+    await expect(sampleBooking.create({ ...input, price: 0 })).rejects.toThrow('시간이나 요금이 바뀌었습니다')
     await expect(sampleBooking.create({ ...input, agreed: false as true })).rejects.toThrow('개인정보')
   })
   it('아무 데도 요청을 보내지 않는다', async () => {

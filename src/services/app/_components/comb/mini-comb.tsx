@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 export function MiniComb({ teeth, className }: { teeth: Tooth[]; className?: string }) {
   const free = teeth.filter(({ state }) => state === 'free')
   return (
-    <span role="img" aria-label={free.length ? `${clock(free[0].start)}부터 ${free.length}칸이 비어 있어요` : '비어 있는 칸이 없어요'} className={cn('block', className)}>
+    <span role="img" aria-label={free.length ? `첫 빈칸 ${clock(free[0].start)}, 총 ${free.length}칸 가능` : '예약 마감'} className={cn('block', className)}>
       <span className="block h-2 rounded-t-[4px] bg-foreground" />
       <span className="flex h-6 px-[1.5%]">
         {teeth.map(({ start, state }) => (

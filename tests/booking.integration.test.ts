@@ -90,7 +90,7 @@ describe('같은 바버를 같은 시각에 두 번 예약할 수 없다', () =>
     const results = await Promise.allSettled(inputs.map((input) => booking.create(input)))
     expect(results.filter(({ status }) => status === 'fulfilled')).toHaveLength(1)
     for (const result of results)
-      if (result.status === 'rejected') expect(String(result.reason)).toMatch(/방금 다른 분|방금 찬/)
+      if (result.status === 'rejected') expect(String(result.reason)).toMatch(/다른 손님이 먼저 신청했습니다|이미 예약이 찼습니다/)
     expect(await context.db!.select().from(bookings)).toHaveLength(1)
     // 60분이라 10분 칸 여섯 개
     expect(await takenSlots()).toHaveLength(6)
@@ -111,10 +111,10 @@ describe('같은 바버를 같은 시각에 두 번 예약할 수 없다', () =>
   })
   it('길이가 다른 일끼리도 한 칸이라도 겹치면 막고, 끝나는 시각은 바로 받는다', async () => {
     await book('ga', '10:00', { serviceId: CUT })
-    for (const start of ['10:00', '10:30']) await expect(book('ga', start), start).rejects.toThrow('방금 찬')
+    for (const start of ['10:00', '10:30']) await expect(book('ga', start), start).rejects.toThrow('이미 예약이 찼습니다')
     // 앞쪽에서 들어와 겹치는 긴 일도 막는다.
-    await expect(book('ga', '09:30', { serviceId: CUT })).rejects.toThrow('방금 찬')
-    await expect(book('ga', '09:00', { serviceId: BOTH })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '09:30', { serviceId: CUT })).rejects.toThrow('이미 예약이 찼습니다')
+    await expect(book('ga', '09:00', { serviceId: BOTH })).rejects.toThrow('이미 예약이 찼습니다')
     await expect(book('ga', '11:00')).resolves.toMatchObject({ status: 'requested', minutes: 30 })
     await expect(book('ga', '09:30')).resolves.toBeTruthy()
   })
@@ -143,15 +143,15 @@ describe('걸리는 시간과 바버마다의 시간표를 서버가 지킨다',
   it('점심시간에 걸치거나 마감을 넘기는 시각을 거절한다', async () => {
     expect(await freeOn('ga', 60)).toEqual(['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'])
     expect(await freeOn('ga', 90)).not.toContain('12:00')
-    await expect(book('ga', '13:00')).rejects.toThrow('여는 시간에 맞지 않는')
-    await expect(book('ga', '12:30', { serviceId: CUT })).rejects.toThrow('여는 시간에 맞지 않는')
-    await expect(book('ga', '17:30', { serviceId: CUT })).rejects.toThrow('여는 시간에 맞지 않는')
+    await expect(book('ga', '13:00')).rejects.toThrow('영업시간 안에')
+    await expect(book('ga', '12:30', { serviceId: CUT })).rejects.toThrow('영업시간 안에')
+    await expect(book('ga', '17:30', { serviceId: CUT })).rejects.toThrow('영업시간 안에')
     await expect(book('ga', '12:00', { serviceId: CUT })).resolves.toBeTruthy()
     await expect(book('ga', '14:00')).resolves.toBeTruthy()
   })
   it('바버마다 다른 시간표를 따르고, 맡지 않는 일을 받지 않는다', async () => {
     expect((await sheetOn('na')).windows).toEqual([[840, 1080]])
-    await expect(book('na', '10:00')).rejects.toThrow('여는 시간에 맞지 않는')
+    await expect(book('na', '10:00')).rejects.toThrow('영업시간 안에')
     await expect(book('na', '15:00', { serviceId: CUT })).rejects.toThrow('받지 않는 예약')
     await expect(book('na', '14:00')).resolves.toBeTruthy()
   })
@@ -177,15 +177,15 @@ describe('걸리는 시간과 바버마다의 시간표를 서버가 지킨다',
   it('지난 날, 너무 먼 날, 간격에 맞지 않는 시각을 거절한다', async () => {
     await expect(book('ga', '10:00', { day: day(-1) })).rejects.toThrow('아직 예약을 받지 않는')
     await expect(book('ga', '10:00', { day: day(90) })).rejects.toThrow('아직 예약을 받지 않는')
-    await expect(book('ga', '10:10')).rejects.toThrow('시각을 다시')
+    await expect(book('ga', '10:10')).rejects.toThrow('예약 시간을 다시')
     await expect(book('ga', '10:00', { start: 605 })).rejects.toThrow('10분 단위')
     await expect(book('ga', '10:00', { day: '2026-02-30' })).rejects.toThrow('날짜를 골라')
     expect(await context.db!.select().from(bookings)).toHaveLength(0)
   })
   it('화면이 보낸 시간과 값을 믿지 않고, 값과 동의, 필수 질문을 확인한다', async () => {
-    await expect(book('ga', '10:00', { minutes: 10 })).rejects.toThrow('시간이나 값이 바뀌었어요')
+    await expect(book('ga', '10:00', { minutes: 10 })).rejects.toThrow('시간이나 요금이 바뀌었습니다')
     await expect(book('ga', '10:00', { agreed: false as true })).rejects.toThrow('개인정보')
-    await expect(book('ga', '10:00', { price: 1 })).rejects.toThrow('값이 바뀌었어요')
+    await expect(book('ga', '10:00', { price: 1 })).rejects.toThrow('요금이 바뀌었습니다')
     await expect(book('ga', '10:00', { serviceId: '없는 일', minutes: 30, price: 10_000 })).rejects.toThrow('받지 않는 예약')
     await expect(book('ga', '10:00', { answers: {} })).rejects.toThrow('답해 주세요')
     await expect(book('ga', '10:00', { phone: '1234' })).rejects.toThrow('전화번호')
@@ -323,8 +323,8 @@ describe('관리자', () => {
   it('막은 시간은 예약되지 않고, 예약이 하나라도 섞이면 아무 날도 막지 않는다', async () => {
     const barberId = barbers.ga.id
     await adminCalendar.block({ barberId, days: [day(3), day(4)], from: 600, to: 720, reason: '학회' })
-    await expect(book('ga', '10:30')).rejects.toThrow('방금 찬')
-    await expect(book('ga', '09:30', { serviceId: CUT })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '10:30')).rejects.toThrow('이미 예약이 찼습니다')
+    await expect(book('ga', '09:30', { serviceId: CUT })).rejects.toThrow('이미 예약이 찼습니다')
     await expect(book('ga', '09:30')).resolves.toBeTruthy()
     await expect(book('na', '14:00')).resolves.toBeTruthy()
     await book('ga', '15:00', { day: day(5) })
@@ -335,7 +335,7 @@ describe('관리자', () => {
     ])
     await adminCalendar.unblock([sheets.days[0].blocks[0].id])
     await expect(book('ga', '10:30')).resolves.toBeTruthy()
-    await expect(book('ga', '10:30', { day: day(4) })).rejects.toThrow('방금 찬')
+    await expect(book('ga', '10:30', { day: day(4) })).rejects.toThrow('이미 예약이 찼습니다')
   })
   it('한 달을 하루 종일 막아도 저장하고, 첫 화면에는 그 바버 없이 센 상태가 나온다', async () => {
     const days = Array.from({ length: 31 }, (_, index) => day(index + 1))
@@ -360,6 +360,14 @@ describe('관리자', () => {
     await adminBarber.save(id, rest)
     await expect(close()).resolves.toBeUndefined()
   })
+  it('바버 사진을 등록하고 지워도 같은 바버가 남는다', async () => {
+    const { id, ...input } = (await adminBarber.findAll())[0]
+    const photo = { url: BASE + '/portrait.webp', width: 300, height: 400 }
+    await adminBarber.save(id, { ...input, photo })
+    expect((await shop.find()).barbers[0]).toMatchObject({ id, photo })
+    await adminBarber.save(id, { ...input, photo: null })
+    expect((await shop.find()).barbers[0]).toMatchObject({ id, photo: null })
+  })
   it('바버를 더하고 차례를 바꾸고 숨긴다. 올린 사진만 쓴다', async () => {
     const list = await adminBarber.findAll()
     const { id, ...na } = list.find(({ name }) => name === '나바버')!
@@ -370,7 +378,7 @@ describe('관리자', () => {
     await adminBarber.save(id, { ...na, active: false })
     expect((await shop.find()).barbers.map(({ name }) => name)).toEqual(['가바버', '다바버'])
     await expect(book('na', '14:00')).rejects.toThrow('받지 않는 예약')
-    await expect(adminBarber.save(id, { ...na, photo: { ...na.photo, url: 'https://other.invalid/a.webp' } })).rejects.toThrow('올린 사진만')
+    await expect(adminBarber.save(id, { ...na, photo: { width: 300, height: 400, url: 'https://other.invalid/a.webp' } })).rejects.toThrow('올린 사진만')
   })
   it('바버숍 정보와 예약 질문을 고치면 화면과 신청에 바로 쓴다', async () => {
     const content = await adminShop.find()

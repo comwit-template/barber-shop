@@ -49,8 +49,8 @@ export const sampleBooking: BookingAPI = {
     const { barberId, serviceId, mm, styleId, day, start, minutes, price, answers, agreed: _agreed, agreedHealth, ...person } = parsed.data
     const barber = barbers.find(({ id }) => id === barberId)
     const work = workOf(shop, { serviceId, mm, styleId })
-    if (!barber || !work || !canDo(barber, work.service)) throw new Error('지금은 받지 않는 예약이에요. 다시 골라 주세요.')
-    if (work.minutes !== minutes || work.price !== price) throw new Error('그 사이 시간이나 값이 바뀌었어요. 시각을 다시 골라 주세요.')
+    if (!barber || !work || !canDo(barber, work.service)) throw new Error('지금은 받지 않는 예약입니다. 바버와 서비스를 다시 선택해 주세요.')
+    if (work.minutes !== minutes || work.price !== price) throw new Error('소요 시간이나 요금이 바뀌었습니다. 예약 시간을 다시 선택해 주세요.')
     const calendar = sampleCalendar()
     const problem = startProblem(calendar.barbers[barberId].find((sheet) => sheet.day === day), start, minutes, shop.booking, calendar.now)
     if (problem) throw new Error(problem)

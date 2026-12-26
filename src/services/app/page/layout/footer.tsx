@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Shop } from '@/lib/shop'
-import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container } from '@/services/app/_components'
 import { menu } from './menu'
@@ -39,7 +38,6 @@ export function Footer({ shop }: { shop: Shop }) {
             </ul>
           </nav>
         </div>
-        {sampleSite ? <p className="mt-8 text-caption text-background/60">견본 사이트예요. 바버숍과 바버, 가격, 예약 현황은 가상이고 사진은 AI로 만들었어요.</p> : null}
       </div>
     </footer>
   )

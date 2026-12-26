@@ -41,7 +41,7 @@ export function combOn(shop: Shop, sheet: DaySheet, minutes: number, now: Now): 
 export const inPick = (tooth: Tooth, start: Minute | null, minutes: number): boolean =>
   start !== null && start <= tooth.start && tooth.start < start + minutes
 
-const NOTE: Record<ToothState, string> = { free: '이어서 빈 시간이 모자라요', taken: '예약이 있어요', off: '일하지 않는 시간이에요', past: '지난 시각이에요' }
+const NOTE: Record<ToothState, string> = { free: '시술 시간 부족', taken: '예약 불가', off: '근무 시간 외', past: '예약 마감' }
 /** 화면 읽기가 읽는 말. 14:00부터 15:00까지 예약할 수 있어요 */
 export const toothLabel = ({ start, state, canStart }: Tooth, minutes: number): string =>
   canStart ? `${clock(start)}부터 ${clock(start + minutes)}까지` : `${clock(start)}, ${NOTE[state]}`

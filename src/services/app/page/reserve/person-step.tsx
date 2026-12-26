@@ -7,6 +7,7 @@ import { Input } from '@/lib/components/ui/input'
 import { Label } from '@/lib/components/ui/label'
 import { TextField } from '@/lib/components/ui/text-field'
 import { Textarea } from '@/lib/components/ui/textarea'
+import { sampleSite } from '@/lib/site-mode'
 import { questionsFor, type Question } from '@/lib/shop'
 import { cn } from '@/lib/utils'
 import { container, stepTitle, type Draft } from '@/services/app/_components'
@@ -33,7 +34,8 @@ export function PersonStep({ draft, person, questions, errors, busy, onChange, o
       }}
     >
       <div>
-        <h2 className={stepTitle}>누가 오시나요?</h2>
+        <h2 className={stepTitle}>예약자 정보</h2>
+        {sampleSite ? <p className="mt-3 text-label text-soft-foreground">예약 체험용입니다. 입력 내용은 이 브라우저에만 남습니다. 실제 개인정보나 건강 정보는 입력하지 마세요.</p> : null}
         <div className="mt-7 max-w-2xl space-y-8 md:mt-10">
           <div className="grid gap-5 sm:grid-cols-2">
             <div id="person-name">
@@ -52,11 +54,11 @@ export function PersonStep({ draft, person, questions, errors, busy, onChange, o
             {shave.length ? <ShaveCheck questions={shave} person={person} onChange={onChange} onAnswer={answer} /> : null}
             {errors.answers ? <p role="alert" className="mt-3 text-label text-destructive">{errors.answers}</p> : null}
           </div>
-          <TextField label="미리 하고 싶은 말">
+          <TextField label="요청 사항 (선택)">
             <Textarea value={person.memo} maxLength={300} onChange={(event) => onChange({ memo: event.target.value })} className="min-h-24 border-foreground/40 bg-card text-body" />
           </TextField>
           <div id="person-agreed" className="border-t border-foreground/20 pt-6">
-            <Agree on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집과 이용에 동의해요" text="이름과 전화번호를 예약을 확인하고 안내하는 데 쓰고, 다녀가신 뒤 1년이 지나면 지워요. 동의하지 않으면 신청할 수 없어요." />
+            <Agree on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집·이용 동의 (필수)" text="이름과 전화번호는 예약 확인과 안내에 사용하며, 방문 후 1년이 지나면 삭제합니다. 동의하지 않으면 신청할 수 없습니다." />
           </div>
         </div>
       </div>

@@ -15,7 +15,7 @@ import { Picked } from './picked'
  * 날짜, 바버, 할 일을 고르고 빗살로 시각을 잡는 판. 첫 화면과 예약 화면이 함께 쓴다.
  * 아래에는 고른 시각과 몇 주 뒤 같은 시각이 나온다.
  */
-export function CombBoard({ draft, failed, action = '예약하기' }: { draft: Draft; failed: string | null; action?: string }) {
+export function CombBoard({ draft, failed, action = '선택한 시간으로 계속하기' }: { draft: Draft; failed: string | null; action?: string }) {
   const { shop, barbers, barber, day, work, start, starts, teeth, ready, go } = draft
   const [short, setShort] = useState<string | null>(null)
   const pick = (change: Parameters<typeof go>[0]) => {
@@ -31,32 +31,33 @@ export function CombBoard({ draft, failed, action = '예약하기' }: { draft: D
             {barbers.map((item) => {
               const able = canDo(item, work.service)
               return (
-                <Option key={item.id} on={item.id === barber?.id} disabled={!able} hint={able ? undefined : `${work.service.name}은 하지 않아요`} onClick={() => pick({ barber: item.slug, ...(day ? { day } : {}) })} className="text-[1.25rem] tracking-[-0.03em] md:text-[1.75rem]">
+                <Option key={item.id} on={item.id === barber?.id} disabled={!able} hint={able ? undefined : `${work.service.name} 예약 불가`} onClick={() => pick({ barber: item.slug, ...(day ? { day } : {}) })} className="text-[1.25rem] tracking-[-0.03em] md:text-[1.75rem]">
                   {item.name}
                 </Option>
               )
             })}
           </Choice>
-          <Choice label="할 일" className="lg:mt-1 lg:justify-end">
+          <Choice label="서비스" className="max-md:justify-between max-md:gap-2 lg:mt-1 lg:justify-end">
             {shop.services.map((service) => (
-              <Option key={service.id} on={service.id === work.service.id} onClick={() => pick({ service: service.id, ...(day ? { day } : {}) })} className="text-body md:text-[1.0625rem]">
+              <Option key={service.id} on={service.id === work.service.id} onClick={() => pick({ service: service.id, ...(day ? { day } : {}) })} className="max-xl:h-auto max-xl:flex-col max-xl:gap-0.5 max-xl:py-1.5 max-md:flex-1 text-body md:text-[1.0625rem]">
                 {service.name}
-                <span className="ml-1.5 text-label font-normal text-muted-foreground tabular-nums">{spanLabel(service.minutes)}<span className="max-xl:hidden">, {won(service.price)}</span></span>
+                <span className="text-label font-normal text-soft-foreground tabular-nums max-md:text-[0.8125rem] xl:ml-1.5">{spanLabel(service.minutes)}<span className="max-xl:block"><span className="max-xl:hidden">, </span>{won(service.price)}</span></span>
               </Option>
             ))}
           </Choice>
         </div>
       </div>
 
-      <div className="relative mt-5 md:mt-[clamp(1.25rem,4svh,2.5rem)] md:px-5">
+      <p className={cn(container, 'mt-3 text-label text-soft-foreground md:mt-4')}>빗살을 눌러 시작 시간을 선택하세요.</p>
+      <div className="relative mt-2 md:mt-3 md:px-5">
         <Comb
           name={shop.name}
           teeth={teeth}
           minutes={work.minutes}
           start={start}
-          label={`${day ? dayLabel(day) : '오늘'} ${barber?.name ?? ''} 시각 고르기`}
+          label={`${day ? dayLabel(day) : '오늘'} ${barber?.name ?? ''} 예약 시간 선택`}
           onPick={(at) => pick({ at, ...(day ? { day } : {}), ...(barber ? { barber: barber.slug } : {}) })}
-          onShort={(at) => setShort(`${clock(at)}부터는 ${spanLabel(work.minutes)}이 이어지지 않아요. 다른 빗살을 골라 주세요.`)}
+          onShort={(at) => setShort(`${clock(at)}부터는 ${spanLabel(work.minutes)} 동안 비어 있지 않습니다. 다른 시간을 선택해 주세요.`)}
         />
       </div>
 
@@ -76,7 +77,7 @@ function NoSeat({ draft, onPick }: { draft: Draft; onPick(change: Parameters<Dra
   return (
     <div className="picked-bar gap-4 max-md:pt-4 md:flex md:items-end md:justify-between">
       <p className="text-title-lg leading-snug font-medium tracking-[-0.035em] md:text-[2.25rem]">
-        {day ? dayLabel(day) : ''}에는 {barber?.name}의<br />{spanLabel(work.minutes)} 자리가 남아 있지 않아요
+        {day ? dayLabel(day) : ''} {barber?.name}<br />{work.service.name} 예약 가능한 시간이 없습니다.
       </p>
       {next ? <Button type="button" variant="outline" className="h-12 border-foreground bg-transparent px-5 text-body font-medium md:h-14 md:px-6" onClick={() => onPick({ day: next.day, ...(barber ? { barber: barber.slug } : {}) })}>{dayLabel(next.day)} 보기</Button> : null}
     </div>

@@ -21,7 +21,7 @@ export function SidePicker({ sides, value, onChange, children, eager }: { sides:
         <div aria-live="polite">
           <p className="flex items-baseline leading-[0.8] font-medium tracking-[-0.07em] tabular-nums"><span className="text-[7rem] md:text-[clamp(9rem,17vw,17rem)]">{value.mm}</span><span className="ml-3 text-[2rem] tracking-[-0.03em] md:text-[3.5rem]">mm</span></p>
           <p className="mt-6 max-w-md text-title-lg font-normal text-pretty md:mt-9 md:text-[1.375rem] md:leading-normal">{value.line}</p>
-          <p className="mt-1.5 text-body text-soft-foreground md:text-title-lg md:font-normal">{value.weeks}주 뒤에 다시 오시면 이 길이가 이어져요.</p>
+          <p className="mt-1.5 text-body text-soft-foreground md:text-title-lg md:font-normal">추천 커트 주기 · {value.weeks}주</p>
         </div>
         <div>
           <div role="radiogroup" aria-label="옆머리 길이" className="flex items-end border-b-2 border-foreground">

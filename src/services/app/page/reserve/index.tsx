@@ -31,7 +31,7 @@ function ReserveSteps({ view }: { view: ShopView }) {
       name: person.name.trim() ? undefined : '이름을 적어 주세요.',
       phone: phoneSchema.safeParse(person.phone).success ? undefined : '전화번호를 확인해 주세요.',
       answers: 'error' in read ? read.error : undefined,
-      agreed: person.agreed ? undefined : '동의해야 신청할 수 있어요.',
+      agreed: person.agreed ? undefined : '신청하려면 개인정보 수집 및 이용에 동의해 주세요.',
     }
     setErrors(found)
     const first = (['name', 'phone', 'answers', 'agreed'] as const).find((key) => found[key])
@@ -53,7 +53,7 @@ function ReserveSteps({ view }: { view: ShopView }) {
       <h1 className="sr-only">예약하기</h1>
       <Steps draft={draft} />
       <div className="mt-6 md:mt-12">
-        {draft.step === 'time' ? <CombBoard draft={draft} failed={failed} action="다음" /> : null}
+        {draft.step === 'time' ? <CombBoard draft={draft} failed={failed} /> : null}
         {draft.step === 'side' ? <SideStep draft={draft} /> : null}
         {draft.step === 'person' ? (
           <PersonStep
